@@ -1,68 +1,148 @@
 .instruction-page {
-    color: white;
+    min-height: 100vh;
+    padding: 1px 0 48px;
+    color: #fff;
     text-align: left;
-    padding-bottom: 40px;
-}
-
-.instruction-page .new-content {
-    margin-top: 20px;
 }
 
 .instruction-content {
-    /* max-width: 600px; */
-    margin: auto;
+    width: min(1120px, 100%);
+    box-sizing: border-box;
+    margin: 0 auto;
     padding: 0 30px;
 }
 
-.instruction-background {
-    background-color: var(--background-dark);
-    max-width: 600px;
-    padding: 5px 20px 20px 20px;
-    margin: auto;
-    line-height: 1.3em;
-
-}
-
-.instruction-page h2 {
+.instruction-page h2.title-position {
+    padding-top: 32px;
+    margin-bottom: 28px;
+    font-size: clamp(2rem, 4vw, 3rem);
     text-align: center;
 }
 
+.instruction-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+
+.instruction-background {
+    box-sizing: border-box;
+    max-width: none;
+    margin: 0;
+    padding: 22px clamp(18px, 2.5vw, 30px);
+    border: 1px solid rgba(0, 209, 255, 0.42);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(3, 15, 39, 0.88), rgba(11, 6, 46, 0.82));
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24), inset 0 1px rgba(255, 255, 255, 0.07);
+    line-height: 1.55;
+}
+
+.instruction-background h3 {
+    margin: 0 0 14px;
+    color: #fff;
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 12px rgba(0, 209, 255, 0.28);
+}
+
+.instruction-rules > p {
+    margin: 0 0 16px;
+}
+
 .all-answers-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #86eaff;
+    font-weight: 700;
     text-decoration: underline;
+    text-decoration-color: rgba(134, 234, 255, 0.55);
+    text-underline-offset: 3px;
     cursor: pointer;
-    color: white;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.all-answers-link:hover {
-    color: rgb(200, 200, 200);
+.all-answers-link:hover,
+.all-answers-link:focus-visible {
+    color: #fff;
+    text-decoration-color: #fff;
 }
 
-/* .instruction-list,
-.control-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-} */
+.all-answers-link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
 
 .instruction-table,
 .control-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 16px;
-    /* text-align: left; */
+    font-size: 0.95rem;
+}
+
+.instruction-table tr + tr,
+.control-table tr + tr {
+    border-top: 1px solid rgba(129, 166, 215, 0.17);
 }
 
 .instruction-table td,
 .control-table td {
-    padding: 8px 0;
+    padding: 10px 0;
     vertical-align: top;
 }
 
 .instruction-table .left,
 .control-table .left {
-    /* width: 150px; */
-    font-weight: bold;
-    padding-right: 10px;
+    width: 96px;
+    padding-right: 14px;
+    font-weight: 700;
+}
+
+.control-table .left {
+    width: 128px;
+    white-space: nowrap;
+}
+
+.instruction-page kbd {
+    color: #fff;
+    background: rgba(0, 209, 255, 0.12);
+    border: 1px solid rgba(0, 209, 255, 0.42);
+    border-radius: 6px;
+    box-shadow: inset 0 -2px rgba(0, 0, 0, 0.28);
+    text-shadow: none;
+}
+
+.instruction-page .instruction-ex {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.instruction-ex > h3 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+.instruction-page .ex-item {
+    min-width: 0;
+    padding: 12px;
+}
+
+.instruction-page .ex-item > p {
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+}
+
+.instruction-page .img-ex {
+    display: block;
+    width: 100%;
+    border: 1px solid rgba(0, 209, 255, 0.35);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    object-fit: contain;
 }
 
 .btn-instructions-container {
@@ -70,21 +150,67 @@
     justify-content: center;
 }
 
-.instruction-page .instruction-ex {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+@media screen and (max-width: 850px) {
+    .instruction-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .instruction-page .instruction-ex {
+        grid-template-columns: 1fr;
+    }
+
+    .instruction-page .img-ex {
+        height: auto;
+        max-height: 260px;
+    }
 }
 
-.instruction-page .ex-item {
-    /* margin-bottom: 40px; */
+@media screen and (max-width: 767px) {
+    .instruction-content {
+        padding: 0 16px;
+    }
+
+    .instruction-page h2.title-position {
+        padding-top: 24px;
+        margin-bottom: 20px;
+    }
+
+    .instruction-overview {
+        gap: 14px;
+    }
+
+    .instruction-background {
+        padding: 18px 16px;
+        border-radius: 14px;
+    }
+
+    .instruction-table,
+    .control-table {
+        font-size: 0.88rem;
+    }
+
+    .instruction-table .left {
+        width: 76px;
+        padding-right: 10px;
+    }
+
+    .control-table .left {
+        width: 112px;
+        padding-right: 10px;
+    }
+
+    .instruction-page .new-content,
+    .instruction-page .instruction-ex {
+        margin-top: 14px;
+    }
+
+    .instruction-page .instruction-ex {
+        gap: 12px;
+    }
 }
 
-.instruction-page .ex-item>p {
-    margin-top: 5px;
-}
-.instruction-page .img-ex {
-    width: 100%;
-    height: auto;
-    border: 2px solid white;
+@media (prefers-reduced-motion: reduce) {
+    .all-answers-link {
+        transition: none;
+    }
 }

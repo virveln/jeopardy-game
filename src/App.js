@@ -19,7 +19,9 @@ import { ReactComponent as FireworkThumbnail } from './images/thumbnails/firewor
 // import { ReactComponent as Nyår2025Thumbnail } from './images/thumbnails/firework1.svg';
 
 function App() {
-  const [currentPage, setCurrentPage] = useState("start");
+  const [currentPage, setCurrentPage] = useState(
+    () => window.location.hash === "#all-answers" ? "allAnswers" : "start"
+  );
   const [selectedCells, setSelectedCells] = useState([]);
   const [selectedQuestion, setSelectedQuestion] = useState(null);
   const [players, setPlayers] = useState([]);
@@ -81,13 +83,6 @@ function App() {
   const backToStart = () => setCurrentPage("start");
 
 
-  //Because of publication on Github pages this was the solution to open in another tab
-  const openAllAnswers = () => {
-    //window.open(window.location.origin + "/jeopardy-game/all-answers", "_blank");
-    window.open(window.location.origin + "/jeopardy-game/", "_blank");
-    setCurrentPage("allAnswers");
-  };
-
   // Update a player's score
   // const updatePlayerScore = (playerName, points, isCorrect) => {
   //   setPlayers((prevPlayers) =>
@@ -130,7 +125,6 @@ function App() {
       )}
       {currentPage === "instructions" && (
         <Instructions
-          openAllAnswers={openAllAnswers}
           backToStart={backToStart}
         />
       )}

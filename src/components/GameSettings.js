@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import { IoIosAddCircleOutline } from "react-icons/io";
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { motion } from "framer-motion";
+import settingsBackground from '../images/background1.jpg';
+import gameBackground from '../images/background2.png';
 
 
 export default function GameSettings({ startGame, setPlayers, setTheme, themes, backToStart }) {
@@ -11,12 +13,28 @@ export default function GameSettings({ startGame, setPlayers, setTheme, themes, 
     const [playersList, setPlayersList] = useState([]);
     const [selectedTheme, setSelectedTheme] = useState('allmant');
     const [selectedThemeIndex, setSelectedThemeIndex] = useState(1);
+    const [settingsBackgroundLoaded, setSettingsBackgroundLoaded] = useState(false);
     const inputRef = useRef(null);
     const startGameBtnRef = useRef(null);
 
+    useEffect(() => {
+        const settingsImage = new Image();
+        settingsImage.onload = () => setSettingsBackgroundLoaded(true);
+        settingsImage.onerror = () => console.error("Failed to load game settings background.");
+        settingsImage.src = settingsBackground;
+
+        const boardImage = new Image();
+        boardImage.src = gameBackground;
+
+        return () => {
+            settingsImage.onload = null;
+            settingsImage.onerror = null;
+        };
+    }, []);
+
     // Focus on input field
     useEffect(() => {
-        inputRef.current.focus();
+        inputRef.current?.focus({ preventScroll: true });
     }, []);
 
     // Shortcuts
@@ -86,7 +104,7 @@ export default function GameSettings({ startGame, setPlayers, setTheme, themes, 
         // Add player
         setPlayersList([...playersList, { name: playerName, score: 0 }]);
         setPlayerName('');
-        inputRef.current.focus();
+        inputRef.current?.focus({ preventScroll: true });
     };
 
     const handleStartGame = () => {
@@ -103,7 +121,7 @@ export default function GameSettings({ startGame, setPlayers, setTheme, themes, 
 
 
     return (
-        <div className="add-players-container">
+        <div className={`add-players-container ${settingsBackgroundLoaded ? "background-ready" : ""}`}>
             <div className="add-players-content">
                 <div className="add-players-inner">
 
@@ -127,6 +145,7 @@ export default function GameSettings({ startGame, setPlayers, setTheme, themes, 
                         <input
                             ref={inputRef}
                             type="text"
+                            aria-label="Player name"
                             value={playerName}
                             onChange={handleInputChange}
                             onKeyDown={(e) => {
@@ -135,7 +154,7 @@ export default function GameSettings({ startGame, setPlayers, setTheme, themes, 
                             placeholder="Enter player name"
                             className="input-name"
                         />
-                        <button className="input-btn" onClick={handleAddPlayer}>
+                        <button className="input-btn" aria-label="Add player" onClick={handleAddPlayer}>
                             <IoIosAddCircleOutline />
                         </button>
                     </motion.div>
@@ -170,6 +189,7 @@ export default function GameSettings({ startGame, setPlayers, setTheme, themes, 
                                 key={theme.value}
                                 className={`theme-button ${selectedTheme === theme.value ? "active" : ""
                                     }`}
+                                aria-pressed={selectedTheme === theme.value}
                                 onClick={() => setSelectedTheme(theme.value)}
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 animate={{ opacity: 1, scale: 1 }}
@@ -202,10 +222,9 @@ export default function GameSettings({ startGame, setPlayers, setTheme, themes, 
             >
                 Start Game
             </button >
-            <button className="btn btn-arrow btn-top" onClick={backToStart}>
+            <button className="btn btn-arrow btn-nav btn-top" onClick={backToStart}>
                 <FaArrowLeftLong />
             </button>
         </div >
     );
 }
-

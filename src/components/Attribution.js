@@ -33,10 +33,9 @@ export default function Attribution({ backToStart }) {
                     <li>Game concept insired by Jeopardy!, design made by Jessica Hvirfvel</li>
                 </ul>
             </div>
-            <button className="btn btn-arrow btn-attribution btn-top" onClick={backToStart}>
+            <button className="btn btn-arrow btn-nav btn-attribution btn-top" onClick={backToStart}>
                 <FaArrowLeftLong/>
             </button>
         </div>
     );
 }
-

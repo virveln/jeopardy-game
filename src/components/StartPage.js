@@ -61,4 +61,3 @@ export default function StartPage({ goToGameSettings, goToInstructions, goToAttr
         </div>
     );
 }
-

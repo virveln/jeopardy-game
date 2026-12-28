@@ -52,7 +52,7 @@ export default function ShowAnswer({ question, backToGameboard, players, updateP
                     clickedButtons={clickedButtons}
                     setClickedButtons={setClickedButtons}
                 />
-                <button className="btn btn-arrow btn-answer-page" onClick={backToGameboard}>
+                <button className="btn btn-arrow btn-nav btn-answer-page" onClick={backToGameboard}>
                     <FaArrowRightLong />
                 </button>
             </div>

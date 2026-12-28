@@ -42,7 +42,7 @@ export default function ShowQuestion({ question, goToAnswer, players, updatePlay
                     clickedButtons={clickedButtons}
                     setClickedButtons={setClickedButtons}
                 />
-                <button className="btn btn-arrow btn-question" onClick={goToAnswer}><FaArrowRightLong /></button>
+                <button className="btn btn-arrow btn-nav btn-question" onClick={goToAnswer}><FaArrowRightLong /></button>
             </div>
         </div>
     )

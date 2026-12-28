@@ -99,7 +99,7 @@ export default function Scoreboard({
                 )}
             </div>
             <div className="btn-scoreboard-container btn-top">
-                <button className="btn btn-arrow btn-scoreboard" onClick={backToGameboard}>
+                <button className="btn btn-arrow btn-nav btn-scoreboard" onClick={backToGameboard}>
                     <FaArrowLeftLong />
                 </button>
             </div>
