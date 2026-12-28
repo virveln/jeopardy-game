@@ -4,8 +4,8 @@
     height: 60vh;
     margin: 7vh auto 0 auto;
     position: relative;
-    border: 1px solid rgba(0, 209, 255, 0.72);
-    border-radius: 14px;
+    border: 1px solid var(--ui-surface-border-strong);
+    border-radius: var(--ui-surface-radius);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -107,8 +107,9 @@
     min-width: 0;
     gap: 12px;
     padding: 8px 18px 8px 12px;
-    border-radius: 14px;
-    background: rgba(0, 8, 28, 0.28);
+    border: 1px solid var(--ui-surface-border);
+    border-radius: var(--ui-surface-radius);
+    background: rgba(0, 9, 31, 0.58);
     box-shadow: 0 0 16px rgba(0, 209, 255, 0.1), inset 0 1px rgba(255, 255, 255, 0.06);
 }
 

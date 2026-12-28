@@ -3,7 +3,7 @@
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 50px;
+    gap: clamp(24px, 4vw, 50px);
     color: white;
     margin-top: 50px;
     padding: 0 20px;
@@ -12,10 +12,8 @@
 }
 
 .player-score-content {
-    background-image: url('../images/earth-background.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    position: relative;
+    box-sizing: border-box;
     width: 230px;
     height: 300px;
     /* width: 32vh;
@@ -25,59 +23,91 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    filter: drop-shadow(0 5px 5px var(--background-dark-hover));
+    overflow: hidden;
+    border: 1px solid var(--ui-surface-border-strong);
+    border-radius: var(--ui-surface-radius);
+    background-image:
+        linear-gradient(145deg, rgba(3, 15, 39, 0.62), rgba(8, 7, 42, 0.38)),
+        radial-gradient(ellipse at 50% 0, rgba(0, 209, 255, 0.24), transparent 58%),
+        url('../images/earth-background.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.32),
+        0 0 24px rgba(0, 209, 255, 0.24),
+        inset 0 0 0 1px rgba(125, 235, 255, 0.16),
+        inset 0 1px rgba(255, 255, 255, 0.08);
     opacity: 0;
     animation: fadeInPlayerScore 1s ease-in-out forwards;
 }
 
-.player-score-content.first-place {
-    border: 3px solid var(--border-blue);
-    /* box-shadow: 0 0 12px var(--border-shadow-blue); */
-    filter: drop-shadow(0 0 15px var(--border-shadow-blue));
+.player-score-content::before {
+    position: absolute;
+    top: 0;
+    left: 18%;
+    width: 64%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0, 209, 255, 0.9), transparent);
+    content: "";
+}
 
+.player-score-content.first-place {
+    border-color: rgba(0, 209, 255, 0.9);
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.38),
+        0 0 30px rgba(0, 209, 255, 0.34),
+        inset 0 0 0 1px rgba(125, 235, 255, 0.24),
+        inset 0 1px rgba(255, 255, 255, 0.12);
 }
 
 .player-score-container .score-value {
-    font-size: 2em;
-    /* font-size: 4.5vh; */
-    margin: 30px 0 20px 0;
+    position: relative;
+    margin: 34px 0 18px;
+    padding: 8px 0;
+    font-size: 2.2em;
     font-weight: bold;
-    filter: drop-shadow(0 0 5px var(--background-dark-hover));
+    text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.9),
+        0 0 16px rgba(0, 209, 255, 0.42);
 }
 
 .player-score-container .score-name {
-    font-size: 1.3em;
-    /* font-size: 3vh; */
-    margin: 15px;
-    filter: drop-shadow(0 0 5px var(--background-dark-hover));
-    /* font-size: 10vw; */
+    max-width: calc(100% - 32px);
+    margin: 18px 12px 12px;
+    color: #fff;
+    font-size: 1.15em;
+    line-height: 1.35;
+    text-align: center;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
     white-space: normal;
     overflow-wrap: break-word;
     word-wrap: break-word;
     overflow: hidden;
-    hyphens: auto;   
-    /* word-break: break-all; */
+    hyphens: auto;
 }
 
 .player-score-container .line {
-    background-color: var(--background-dark-hover);
-    height: 5px;
-    width: 100%;
+    flex: 0 0 1px;
+    width: 78%;
+    padding: 0.3px;
+    background: linear-gradient(90deg, transparent, rgba(0, 209, 255, 0.7), transparent);
     border: 0;
     margin: 0;
 }
 
 .trophy {
-    font-size: 50px;
+    margin: auto 0 22px;
+    font-size: 44px;
     /* font-size: 7vh; */
     /* margin: auto auto 20px auto; */
-    margin: auto 10px 20px auto;
-    filter: drop-shadow(0 5px 5px var(--background-dark-hover));
+    filter: drop-shadow(0 4px 9px rgba(0, 0, 0, 0.5));
     color: transparent;
 }
 
 .trophy.first-place {
     color: gold;
+    filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.34));
 }
 
 .trophy.second-place {
@@ -106,8 +136,10 @@
         height: 300px;
     }
 
-    .player-score-container .score-value {
-        font-size: 2em;
+    @media (prefers-reduced-motion: reduce) {
+        .player-score-content {
+            animation-duration: 0.01ms;
+        }
     }
     
     .player-score-container .score-name {
