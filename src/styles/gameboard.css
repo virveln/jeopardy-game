@@ -58,6 +58,32 @@
     border-bottom-right-radius: 3px;
 }
 
+.gameboard-page > .board {
+    overflow: hidden;
+    border: 1px solid rgba(0, 209, 255, 0.72);
+    border-radius: 12px;
+    background: rgba(0, 8, 28, 0.78);
+    box-shadow:
+        0 18px 48px rgba(0, 0, 0, 0.42),
+        0 0 26px rgba(0, 209, 255, 0.12),
+        inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.gameboard-page .board th {
+    border-color: rgba(0, 209, 255, 0.54);
+    border-bottom: 3px solid var(--primary-blue);
+    background: linear-gradient(180deg, rgba(11, 31, 66, 0.96), rgba(7, 14, 47, 0.96));
+    box-shadow: inset 0 -8px 16px rgba(0, 209, 255, 0.08);
+}
+
+.gameboard-page .board td {
+    border-color: rgba(0, 209, 255, 0.78);
+    background: rgba(3, 11, 39, 0.55);
+    box-shadow:
+        inset 0 0 16px rgba(0, 209, 255, 0.16),
+        inset 0 0 1px rgba(133, 239, 255, 0.85);
+}
+
 .category {
     color: #fff;
     font-weight: bold;
@@ -73,37 +99,63 @@
     
 }
 
+.gameboard-page .category {
+    color: #f8fbff;
+    letter-spacing: 0.055em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
 .cell {
     color: #EEC759;
     font-weight: bold;
     font-size: 3vw;
     cursor: pointer;
-    transition: background-color 0.3s ease, font-size 0.3s ease;
     height: 10.3vh;
     /* order: calc(var(--row-index) * 10 + var(--col-index)); */
 }
 
-.cell:hover,
-.cell:focus {
-    background-color: var(--background-dark-hover);
-    font-size: 4vw;
-    outline: 5px solid var(--border-blue);
-    outline-offset: -5px;
-    box-shadow: inset 0 0 13px var(--border-shadow-blue);
+.gameboard-page .cell {
+    color: #f3c85b;
+    text-shadow: 0 2px 10px rgba(255, 198, 67, 0.2);
+    transition: background 0.2s ease, box-shadow 0.2s ease, font-size 0.2s ease;
 }
 
-.cell.selected {
+.gameboard-page .cell:hover:not(.selected),
+.gameboard-page .cell:focus-visible:not(.selected) {
+    font-size: 3.5vw;
+    background: linear-gradient(145deg, rgba(0, 15, 37, 0.98), rgba(7, 7, 34, 0.99));
+    outline: 2px solid rgba(125, 235, 255, 0.95);
+    outline-offset: -3px;
+    box-shadow:
+        inset 0 0 22px rgba(0, 209, 255, 0.2),
+        0 0 22px rgba(0, 209, 255, 0.48);
+}
+
+.gameboard-page .cell:hover:not(.selected) span {
+    transform: scale(1.08);
+    color: #e8b944;
+}
+
+.gameboard-page .cell span {
+    display: inline-block;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gameboard-page .cell.selected {
+    pointer-events: none;
     cursor: default;
-    /* background-color: var(--background-dark); */
     color: transparent;
+    text-shadow: none;
 }
 
-.cell.selected:hover,
-.cell.selected:focus {
-    outline: none;
-    outline-offset: 0;
-    box-shadow: inset 0 0 8px var(--border-shadow-blue);
-    background-color: transparent;
+.gameboard-page .cell.selected span {
+    visibility: hidden;
+}
+
+.gameboard-page #scoreboard-btn {
+    min-width: 150px;
+    margin-top: 3vh;
+    padding: 11px 24px;
 }
 
 .category.animate span, 
@@ -133,8 +185,15 @@
         font-size: 2.5em;
     }
 
-    .cell:hover,
-    .cell:focus {
-        font-size: 3em;
+    .gameboard-page .cell:hover:not(.selected),
+    .gameboard-page .cell:focus-visible:not(.selected) {
+        font-size: 2.5em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gameboard-page .cell,
+    .gameboard-page .cell span {
+        transition: none;
     }
 }

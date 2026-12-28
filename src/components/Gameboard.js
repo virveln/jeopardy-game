@@ -129,7 +129,7 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
     };
 
     return (
-        <div className="background-game">
+        <div className="background-game gameboard-page">
             <h1 className="sub-title title-position">{data[0]?.label}</h1>
             <div className="board border-shine">
                 <table>
