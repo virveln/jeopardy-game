@@ -28,7 +28,7 @@ export default function ShowQuestion({ question, goToAnswer, players, updatePlay
     }, [goToAnswer]);
 
     return (
-        <div className="background-game">
+        <div className="background-game qa-page">
             <h1 id="sub-title" className="title-position">{question.category} - {question.value}p</h1>
             <div className="question-content border-shine ">
                 <h3 className="fade-in-QA" dangerouslySetInnerHTML={{ __html: question.question }} />

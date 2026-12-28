@@ -21,7 +21,7 @@ export default function ShowAnswer({ question, backToGameboard, players, updateP
     }, [backToGameboard]);
 
     return (
-        <div className="background-game">
+        <div className="background-game qa-page">
             <h1 id="sub-title" className="title-position">{question.category} - {question.value}p</h1>
             <div className={`answer-content border-shine ${question.image ? "answer-grid" : ""}`}>
                 {question.image ? (
