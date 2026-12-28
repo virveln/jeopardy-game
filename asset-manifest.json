@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/jeopardy-game/static/css/main.ebeb94fb.css",
-    "main.js": "/jeopardy-game/static/js/main.8610330d.js",
+    "main.css": "/jeopardy-game/static/css/main.7dbd6b7d.css",
+    "main.js": "/jeopardy-game/static/js/main.88b1a188.js",
     "static/js/179.ebe53b13.chunk.js": "/jeopardy-game/static/js/179.ebe53b13.chunk.js",
     "static/js/305.77594784.chunk.js": "/jeopardy-game/static/js/305.77594784.chunk.js",
     "static/js/814.a6e232b2.chunk.js": "/jeopardy-game/static/js/814.a6e232b2.chunk.js",
@@ -253,8 +253,8 @@
     "static/media/skottsekund.webp": "/jeopardy-game/static/media/skottsekund.ef95939218fc2cd5a5b6.webp",
     "static/media/lightbulb.svg": "/jeopardy-game/static/media/lightbulb.3254723043025f3c5c650ad2d560fa08.svg",
     "index.html": "/jeopardy-game/index.html",
-    "main.ebeb94fb.css.map": "/jeopardy-game/static/css/main.ebeb94fb.css.map",
-    "main.8610330d.js.map": "/jeopardy-game/static/js/main.8610330d.js.map",
+    "main.7dbd6b7d.css.map": "/jeopardy-game/static/css/main.7dbd6b7d.css.map",
+    "main.88b1a188.js.map": "/jeopardy-game/static/js/main.88b1a188.js.map",
     "179.ebe53b13.chunk.js.map": "/jeopardy-game/static/js/179.ebe53b13.chunk.js.map",
     "305.77594784.chunk.js.map": "/jeopardy-game/static/js/305.77594784.chunk.js.map",
     "814.a6e232b2.chunk.js.map": "/jeopardy-game/static/js/814.a6e232b2.chunk.js.map",
@@ -269,7 +269,7 @@
     "453.de4a2c36.chunk.js.map": "/jeopardy-game/static/js/453.de4a2c36.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.ebeb94fb.css",
-    "static/js/main.8610330d.js"
+    "static/css/main.7dbd6b7d.css",
+    "static/js/main.88b1a188.js"
   ]
 }
