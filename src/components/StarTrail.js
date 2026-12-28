@@ -1,9 +1,9 @@
 import '../styles/starTrail.css';
 import React, { useEffect, useRef, useState } from 'react';
 
-const PARTICLE_INTERVAL = 40;
-const PARTICLE_LIFETIME = 1500;
-const MAX_PARTICLES = 24;
+const PARTICLE_INTERVAL = 20;
+const PARTICLE_LIFETIME = 1000;
+const MAX_PARTICLES = 48;
 
 export default function StarTrail() {
   const [stars, setStars] = useState([]);
