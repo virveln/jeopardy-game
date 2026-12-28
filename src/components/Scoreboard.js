@@ -1,6 +1,6 @@
 import "../App.css";
 import '../styles/scoreboard.css';
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaArrowLeftLong } from "react-icons/fa6";
 import PlayerScore from "./PlayerScore";
 import Confetti from "react-confetti";
@@ -8,8 +8,21 @@ import { useWindowSize } from 'react-use'
 import successSound from '../audio/success.mp3';
 
 
-export default function Scoreboard({ players, backToGameboard, theme, allCellsPlayed, setHasAnimated }) {
+export default function Scoreboard({
+    players,
+    backToGameboard,
+    theme,
+    allCellsPlayed,
+    setHasAnimated,
+    hasCelebratedCompletion,
+    setHasCelebratedCompletion,
+}) {
     const [data, setData] = useState([]);
+    const [isConfettiActive, setIsConfettiActive] = useState(false);
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+        () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+    const celebrationTriggeredRef = useRef(false);
     const { width, height } = useWindowSize()
 
     // Load data based on theme
@@ -19,14 +32,13 @@ export default function Scoreboard({ players, backToGameboard, theme, allCellsPl
             .catch((err) => console.error("Failed to load theme data:", err));
     }, [theme]);
 
-    // Shortcuts
-    const handleKeyPress = (e) => {
-        if (e.key === "Escape") {
-            backToGameboard();
-        }
-    };
-
     useEffect(() => {
+        const handleKeyPress = (e) => {
+            if (e.key === "Escape") {
+                backToGameboard();
+            }
+        };
+
         //Dont animate gameboard again
         setHasAnimated(true);
 
@@ -34,15 +46,46 @@ export default function Scoreboard({ players, backToGameboard, theme, allCellsPl
         return () => {
             window.removeEventListener("keydown", handleKeyPress);
         };
+    }, [backToGameboard, setHasAnimated]);
+
+    useEffect(() => {
+        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+
+        if (mediaQuery.addEventListener) {
+            mediaQuery.addEventListener('change', updatePreference);
+            return () => mediaQuery.removeEventListener('change', updatePreference);
+        }
+
+        mediaQuery.addListener(updatePreference);
+        return () => mediaQuery.removeListener(updatePreference);
     }, []);
 
-    // Play audio when all cells are played
+    // Celebrate completion only once for the current app session.
     useEffect(() => {
-        if (allCellsPlayed) {
-            const audio = new Audio(successSound);
-            audio.play().catch((err) => console.error("Audio play failed:", err));
+        if (!allCellsPlayed || hasCelebratedCompletion || celebrationTriggeredRef.current) return;
+
+        celebrationTriggeredRef.current = true;
+        setHasCelebratedCompletion(true);
+        if (!prefersReducedMotion) {
+            setIsConfettiActive(true);
         }
-    }, [allCellsPlayed]);
+
+        const audio = new Audio(successSound);
+        audio.play().catch((err) => console.error("Audio play failed:", err));
+    }, [
+        allCellsPlayed,
+        hasCelebratedCompletion,
+        prefersReducedMotion,
+        setHasCelebratedCompletion,
+    ]);
+
+    useEffect(() => {
+        if (!isConfettiActive) return undefined;
+
+        const timer = window.setTimeout(() => setIsConfettiActive(false), 5000);
+        return () => window.clearTimeout(timer);
+    }, [isConfettiActive]);
 
     return (
         <div className="background-scoreboard scoreboard">
@@ -51,8 +94,9 @@ export default function Scoreboard({ players, backToGameboard, theme, allCellsPl
                 players={players}
             />
             <div>
-                {/* {allCellsPlayed && <Confetti  /> } */}
-                {allCellsPlayed && <Confetti width={width - 1} height={height - 1} />}
+                {isConfettiActive && !prefersReducedMotion && (
+                    <Confetti width={width - 1} height={height - 1} recycle={false} />
+                )}
             </div>
             <div className="btn-scoreboard-container btn-top">
                 <button className="btn btn-arrow btn-scoreboard" onClick={backToGameboard}>

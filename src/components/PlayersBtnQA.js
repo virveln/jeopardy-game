@@ -5,79 +5,72 @@ import { FaCheck } from 'react-icons/fa6';
 import correctSound from '../audio/correct.mp3';
 import incorrectSound from '../audio/incorrect.mp3';
 
+const audioCache = new Map();
+
+const getAudio = (source) => {
+    if (!audioCache.has(source)) {
+        const audio = new Audio(source);
+        audio.preload = "auto";
+        audio.load();
+        audioCache.set(source, audio);
+    }
+
+    return audioCache.get(source);
+};
 
 export default function PlayersBtnAnswer({ players, questionValue, updatePlayerScore, whichPage, clickedButtons, setClickedButtons }) {
     const [animations, setAnimations] = useState([]);
     const correctAudioRef = useRef(null);
     const incorrectAudioRef = useRef(null);
-    // const [animationClass, setAnimationClass] = useState("");
-    // const [clickedButtons, setClickedButtons] = useState({});
+    const animationTimersRef = useRef(new Map());
+    const nextAnimationIdRef = useRef(0);
 
-    // Load audio once
     useEffect(() => {
-        correctAudioRef.current = new Audio(correctSound);
-        incorrectAudioRef.current = new Audio(incorrectSound);
+        const animationTimers = animationTimersRef.current;
+        correctAudioRef.current = getAudio(correctSound);
+        incorrectAudioRef.current = getAudio(incorrectSound);
 
-        // Optional: ensure they're preloaded
-        correctAudioRef.current.load();
-        incorrectAudioRef.current.load();
+        return () => {
+            animationTimers.forEach((timer) => window.clearTimeout(timer));
+            animationTimers.clear();
+        };
     }, []);
 
     // When player click on button to give or take points from player
     const handleButtonClick = (playerName, value, isCorrect, buttonContent, e) => {
-        // if (clickedButtons[playerName]) return;
+        const previousState = clickedButtons[playerName] || { correct: false, incorrect: false };
+        const wasCorrect = previousState.correct;
+        const wasIncorrect = previousState.incorrect;
 
-        // Update state to mark button as clicked 
-        // setClickedButtons((prev) => ({
-        //     ...prev,
-        //     [playerName]: isCorrect ? "correct" : "incorrect",
-        // }));
-        setClickedButtons((prev) => {
-            const prevState = prev[playerName] || { correct: false, incorrect: false };
-            const wasCorrect = prevState.correct;
-            const wasIncorrect = prevState.incorrect;
-
-            // Uppdatera poäng baserat på toggling
-            /*if (isCorrect) {
-                updatePlayerScore(playerName, wasCorrect ? -value : value, true);
-                const audio = new Audio(correctSound);
-                audio.play();
-            } else {
-                updatePlayerScore(playerName, wasIncorrect ? value : -value, false);
-                const audio = new Audio(incorrectSound);
-                audio.play();
-            }*/
-
-            if (isCorrect) {
-                if (!wasCorrect) {
-                    correctAudioRef.current.currentTime = 0; // restart from start
-                    correctAudioRef.current.play();
-                }
-                updatePlayerScore(playerName, wasCorrect ? -value : value, true);
-            } else {
-                if (!wasIncorrect) {
-                    incorrectAudioRef.current.currentTime = 0;
-                    incorrectAudioRef.current.play();
-                }
-                updatePlayerScore(playerName, wasIncorrect ? value : -value, false);
+        if (isCorrect) {
+            if (!wasCorrect && correctAudioRef.current) {
+                correctAudioRef.current.currentTime = 0;
+                correctAudioRef.current.play().catch((err) => console.warn("Audio play failed:", err));
             }
+            updatePlayerScore(playerName, wasCorrect ? -value : value, true);
+        } else {
+            if (!wasIncorrect && incorrectAudioRef.current) {
+                incorrectAudioRef.current.currentTime = 0;
+                incorrectAudioRef.current.play().catch((err) => console.warn("Audio play failed:", err));
+            }
+            updatePlayerScore(playerName, wasIncorrect ? value : -value, false);
+        }
 
-
+        setClickedButtons((prev) => {
+            const currentState = prev[playerName] || previousState;
             return {
                 ...prev,
                 [playerName]: {
-                    correct: isCorrect ? !wasCorrect : wasCorrect,
-                    incorrect: !isCorrect ? !wasIncorrect : wasIncorrect,
+                    correct: isCorrect ? !currentState.correct : currentState.correct,
+                    incorrect: !isCorrect ? !currentState.incorrect : currentState.incorrect,
                 },
             };
         });
 
-        // Get positions of button
-        const buttonRect = e.target.getBoundingClientRect();
+        const buttonRect = e.currentTarget.getBoundingClientRect();
 
-        // Add a new animation object
         const newAnimation = {
-            id: Date.now(), // Unique ID for the animation
+            id: nextAnimationIdRef.current++,
             content: buttonContent,
             playerName,
             left: buttonRect.left + buttonRect.width / 2,
@@ -86,11 +79,12 @@ export default function PlayersBtnAnswer({ players, questionValue, updatePlayerS
         };
 
         setAnimations((prev) => [...prev, newAnimation]);
-        // updatePlayerScore(playerName, value, isCorrect);
 
-        setTimeout(() => {
+        const timer = window.setTimeout(() => {
+            animationTimersRef.current.delete(newAnimation.id);
             setAnimations((prev) => prev.filter((anim) => anim.id !== newAnimation.id));
         }, 1000);
+        animationTimersRef.current.set(newAnimation.id, timer);
     };
 
     return (
@@ -142,4 +136,3 @@ export default function PlayersBtnAnswer({ players, questionValue, updatePlayerS
         </div>
     );
 }
-

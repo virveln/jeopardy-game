@@ -6,19 +6,26 @@ import { FaArrowRightLong } from "react-icons/fa6";
 
 export default function ShowQuestion({ question, goToAnswer, players, updatePlayerScore, clickedButtons, setClickedButtons }) {
 
-    // Shortcut
-    const handleKeyPress = (e) => {
-        if (e.key === " ") {
-            goToAnswer();
-        }
-    };
+    useEffect(() => {
+        if (!question.image) return;
+
+        const preloadedImage = new Image();
+        preloadedImage.decoding = 'async';
+        preloadedImage.src = question.image;
+    }, [question.image]);
 
     useEffect(() => {
+        const handleKeyPress = (e) => {
+            if (e.key === " ") {
+                goToAnswer();
+            }
+        };
+
         window.addEventListener("keydown", handleKeyPress);
         return () => {
             window.removeEventListener("keydown", handleKeyPress);
         };
-    }, []);
+    }, [goToAnswer]);
 
     return (
         <div className="background-game">

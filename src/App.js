@@ -25,6 +25,7 @@ function App() {
   const [players, setPlayers] = useState([]);
   const [theme, setTheme] = useState('allmant');
   const [hasAnimated, setHasAnimated] = useState(false);
+  const [hasCelebratedCompletion, setHasCelebratedCompletion] = useState(false);
   const [allCellsPlayed, setAllCellsPlayed] = useState(false);
   const [clickedButtons, setClickedButtons] = useState({});
     const [categoryAudioUnlocked, setCategoryAudioUnlocked] = useState(false);
@@ -191,6 +192,8 @@ function App() {
           theme={theme}
           allCellsPlayed={allCellsPlayed}
           setHasAnimated={setHasAnimated}
+          hasCelebratedCompletion={hasCelebratedCompletion}
+          setHasCelebratedCompletion={setHasCelebratedCompletion}
         />
       )}
     </div>

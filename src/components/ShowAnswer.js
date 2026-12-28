@@ -7,19 +7,18 @@ import { FaArrowRightLong } from "react-icons/fa6";
 export default function ShowAnswer({ question, backToGameboard, players, updatePlayerScore, clickedButtons, setClickedButtons }) {
     const [imageClass, setImageClass] = useState("");
 
-    // Shortcut
-    const handleKeyPress = (e) => {
-        if (e.key === " ") {
-            backToGameboard();
-        }
-    };
-
     useEffect(() => {
+        const handleKeyPress = (e) => {
+            if (e.key === " ") {
+                backToGameboard();
+            }
+        };
+
         window.addEventListener("keydown", handleKeyPress);
         return () => {
             window.removeEventListener("keydown", handleKeyPress);
         };
-    }, []);
+    }, [backToGameboard]);
 
     return (
         <div className="background-game">
@@ -33,6 +32,7 @@ export default function ShowAnswer({ question, backToGameboard, players, updateP
                             alt="Bild som representerar svaret"
                             title={question.imageSource}
                             className={`fade-in-QA question-image ${imageClass}`}
+                            decoding="async"
                             onLoad={(e) => {
                                 const { naturalWidth, naturalHeight } = e.target;
                                 setImageClass(naturalHeight > naturalWidth ? "portrait-img" : "landscape-img");

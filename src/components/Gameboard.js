@@ -4,13 +4,20 @@ import { useState, useEffect, useRef } from "react";
 
 import swooshSound from '../audio/category-intro1.mp3';
 
+let cachedCategoryAudio = null;
+
 export default function Gameboard({ selectedCells, setSelectedCells, handleQuestionSelection, goToScoreboard, theme, hasAnimated, setHasAnimated, setAllCellsPlayed, setClickedButtons, categoryAudioUnlocked }) {
     const [data, setData] = useState([]);
     const categoryAudioRef = useRef(null);
+    const hasAnimatedRef = useRef(hasAnimated);
     const AUDIO_INITIAL_DELAY = 400; // in milliseconds, adjust as needed
     const AUDIO_CATEGORY_DELAY = 400; // 400ms between each category
     const ANIMATION_INITIAL_DELAY = 0.4; // in seconds (e.g., 0.8s)
     const ANIMATION_CATEGORY_DELAY = 0.4; // stagger between categories
+
+    useEffect(() => {
+        hasAnimatedRef.current = hasAnimated;
+    }, [hasAnimated]);
 
     // Load data based on theme
     useEffect(() => {
@@ -23,14 +30,8 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
     useEffect(() => {
         setClickedButtons([]);
 
-        console.log("selectedcells: " + selectedCells.length);
-        console.log("hasanimated: " + hasAnimated);
-        if (selectedCells.length !== 0) {
-            //setHasAnimated(true);
-        }
-
         if (selectedCells.length === 25) setAllCellsPlayed(true);
-    }, []);
+    }, [selectedCells.length, setAllCellsPlayed, setClickedButtons]);
 
 
 
@@ -48,50 +49,63 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
     };
 
     useEffect(() => {
-        // Preload sound for instant playback
-        categoryAudioRef.current = new Audio(swooshSound);
-        categoryAudioRef.current.load();
+        if (!cachedCategoryAudio) {
+            cachedCategoryAudio = new Audio(swooshSound);
+            cachedCategoryAudio.preload = "auto";
+            cachedCategoryAudio.load();
+        }
+        categoryAudioRef.current = cachedCategoryAudio;
     }, []);
 
     // Sound effect
     useEffect(() => {
-        if (data.length === 0 || hasAnimated || !categoryAudioUnlocked) return;
-        console.log("spelar ljud" + hasAnimated);
+        if (data.length === 0 || hasAnimatedRef.current || !categoryAudioUnlocked) return;
 
-
-
+        const timers = [];
+        const activeAudio = new Set();
         data.forEach((_, index) => {
-            setTimeout(() => {
+            timers.push(setTimeout(() => {
                 if (categoryAudioRef.current) {
                     const clone = categoryAudioRef.current.cloneNode();
                     clone.currentTime = 0;
-                    clone.play().catch(err => console.warn("Audio play failed:", err));
+                    activeAudio.add(clone);
+                    clone.addEventListener("ended", () => activeAudio.delete(clone), { once: true });
+                    clone.play().catch((err) => {
+                        activeAudio.delete(clone);
+                        console.warn("Audio play failed:", err);
+                    });
                 }
-            }, AUDIO_INITIAL_DELAY + index * AUDIO_CATEGORY_DELAY);
+            }, AUDIO_INITIAL_DELAY + index * AUDIO_CATEGORY_DELAY));
         });
 
         const totalDelay = AUDIO_INITIAL_DELAY + (data.length - 1) * AUDIO_CATEGORY_DELAY + 100; // extra 100ms buffer
-        const timer = setTimeout(() => {
+        timers.push(setTimeout(() => {
             setHasAnimated(true);
-        }, totalDelay);
+        }, totalDelay));
 
-        return () => clearTimeout(timer);
+        return () => {
+            timers.forEach((timer) => window.clearTimeout(timer));
+            activeAudio.forEach((audio) => {
+                audio.pause();
+                audio.currentTime = 0;
+            });
+            activeAudio.clear();
+        };
 
-    }, [data, hasAnimated, categoryAudioUnlocked]);
-
-    // Shortcuts
-    const handleKeyPress = (e) => {
-        if (e.key === "s" | e.key === "S") {
-            goToScoreboard();
-        }
-    };
+    }, [data, categoryAudioUnlocked, setHasAnimated]);
 
     useEffect(() => {
+        const handleKeyPress = (e) => {
+            if (e.key === "s" || e.key === "S") {
+                goToScoreboard();
+            }
+        };
+
         window.addEventListener("keydown", handleKeyPress);
         return () => {
             window.removeEventListener("keydown", handleKeyPress);
         };
-    }, []);
+    }, [goToScoreboard]);
 
     // Able to tab column based and at end focus on button
     const numRows = data[0]?.questions.length || 0;

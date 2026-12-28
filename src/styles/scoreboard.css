@@ -10,3 +10,9 @@
 .scoreboard-subtitle {
     margin-bottom: 20px;
 }
+
+@media screen and (max-width: 767px) {
+    .background-scoreboard {
+        background-attachment: scroll;
+    }
+}

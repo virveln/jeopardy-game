@@ -1,5 +1,4 @@
 .background-game {
-    background-image: url('../images/newyear.jpg');
     background-image: url('../images/background2.png');
     background-size: cover;
     background-position: center;
@@ -7,6 +6,12 @@
     min-height: 100vh;
     position: relative;
     background-attachment: fixed; 
+}
+
+@media screen and (max-width: 767px) {
+    .background-game {
+        background-attachment: scroll;
+    }
 }
 
 .board {
