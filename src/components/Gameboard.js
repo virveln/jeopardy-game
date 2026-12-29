@@ -109,6 +109,11 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
 
     // Able to tab column based and at end focus on button
     const numRows = data[0]?.questions.length || 0;
+    const totalQuestions = data.reduce((total, category) => total + category.questions.length, 0);
+    const progressPercent = totalQuestions > 0
+        ? Math.min((selectedCells.length / totalQuestions) * 100, 100)
+        : 0;
+    const atHalfwayPoint = totalQuestions > 0 && selectedCells.length === Math.ceil(totalQuestions / 2);
     const buttonRef = useRef(null);
     // Find next tab index
     const getNextTabbableCell = (currentTabIndex, shiftKey) => {
@@ -208,8 +213,29 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
                 </table>
 
             </div>
-
-            <button ref={buttonRef} id='scoreboard-btn' className="btn" onClick={goToScoreboard}>Scoreboard</button>
+            <div className="scoreboard-row">
+                <button ref={buttonRef} id='scoreboard-btn' className="btn" onClick={goToScoreboard}>Scoreboard</button>
+                {totalQuestions > 0 && (
+                    <div
+                        className={`game-progress${atHalfwayPoint ? " is-halfway" : ""}`}
+                        role="progressbar"
+                        aria-label="Valda frågor"
+                        aria-valuemin={0}
+                        aria-valuemax={totalQuestions}
+                        aria-valuenow={selectedCells.length}
+                    >
+                        <span className="game-progress-count">
+                            <span className="game-progress-selected">{selectedCells.length}</span>
+                            <span className="game-progress-separator">/</span>
+                            <span className="game-progress-total">{totalQuestions}</span>
+                        </span>
+                        {atHalfwayPoint && <span className="game-progress-label">HALVTID</span>}
+                        <span className="game-progress-track" aria-hidden="true">
+                            <span className="game-progress-fill" style={{ width: `${progressPercent}%` }} />
+                        </span>
+                    </div>
+                )}
+            </div>
         </div>
     )
 }

@@ -152,10 +152,113 @@
     visibility: hidden;
 }
 
+.gameboard-page .scoreboard-row {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 90vw;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+.gameboard-page .game-progress {
+    position: absolute;
+    z-index: 1;
+    bottom: 1vh;
+    right: 0;
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto 5px;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 7px;
+    width: min(196px, 25vw);
+    box-sizing: border-box;
+    color: #e9faff;
+}
+
+.gameboard-page .game-progress-count {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+}
+
+.gameboard-page .game-progress-separator,
+.gameboard-page .game-progress-total {
+    color: rgba(233, 250, 255, 0.58);
+}
+
+.gameboard-page .game-progress-label {
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: start;
+    color: #e29bff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.gameboard-page .game-progress-track {
+    position: relative;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    height: 5px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(129, 166, 215, 0.2);
+}
+
+.gameboard-page .game-progress-track::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.gameboard-page .game-progress-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #00bde8, #a31acb);
+    box-shadow: 0 0 10px rgba(0, 209, 255, 0.42);
+    transition: width 0.35s ease;
+}
+
+.gameboard-page .game-progress.is-halfway .game-progress-fill {
+    background: linear-gradient(90deg, #00bde8, #d65cff);
+}
+
 .gameboard-page #scoreboard-btn {
     min-width: 150px;
     margin-top: 3vh;
     padding: 11px 24px;
+}
+
+@media screen and (max-width: 767px) {
+    .gameboard-page .game-progress {
+        top: auto;
+        right: 0;
+        bottom: calc(100% + 8px);
+        width: min(170px, 42vw);
+        transform: none;
+    }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1300px) {
+    .gameboard-page .game-progress {
+        bottom: 2vh;
+    }
 }
 
 .category.animate span, 
