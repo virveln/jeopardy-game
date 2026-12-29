@@ -9,6 +9,20 @@
     background-attachment: fixed; 
 }
 
+.gameboard-page.animate-entry {
+    animation: gameboardEnter 420ms ease-out both;
+}
+
+@keyframes gameboardEnter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
 @media screen and (max-width: 767px) {
     .background-game {
         background-attachment: scroll;
@@ -295,6 +309,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .gameboard-page.animate-entry {
+        animation: none;
+    }
+
     .gameboard-page .cell,
     .gameboard-page .cell span {
         transition: none;

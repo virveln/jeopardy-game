@@ -30,6 +30,7 @@ function App() {
   const [hasCelebratedCompletion, setHasCelebratedCompletion] = useState(false);
   const [allCellsPlayed, setAllCellsPlayed] = useState(false);
   const [clickedButtons, setClickedButtons] = useState({});
+  const [animateGameboardEntry, setAnimateGameboardEntry] = useState(false);
     const [categoryAudioUnlocked, setCategoryAudioUnlocked] = useState(false);
 
 
@@ -62,6 +63,7 @@ function App() {
   }, []);
 
   const handleQuestionSelection = (category, question) => {
+    setAnimateGameboardEntry(false);
     setSelectedQuestion({
       category: category.category,
       question: question.question,
@@ -76,9 +78,16 @@ function App() {
   const goToGameSettings = () => setCurrentPage("gameSettings");
   const goToAttributions = () => setCurrentPage("attribution");
   const goToInstructions = () => setCurrentPage("instructions");
-  const startGame = () => {setCurrentPage("gameboard"); setCategoryAudioUnlocked(true);}
+  const startGame = () => {
+    setAnimateGameboardEntry(true);
+    setCurrentPage("gameboard");
+    setCategoryAudioUnlocked(true);
+  };
   const goToAnswer = () => setCurrentPage("showAnswer");
-  const goToScoreboard = () => setCurrentPage("scoreboard");
+  const goToScoreboard = () => {
+    setAnimateGameboardEntry(false);
+    setCurrentPage("scoreboard");
+  };
   const backToGameboard = () => setCurrentPage("gameboard");
   const backToStart = () => setCurrentPage("start");
 
@@ -155,6 +164,7 @@ function App() {
           setAllCellsPlayed={setAllCellsPlayed}
           setClickedButtons={setClickedButtons}
           categoryAudioUnlocked={categoryAudioUnlocked}
+          animateEntry={animateGameboardEntry}
 
         />
       )}

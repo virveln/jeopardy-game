@@ -6,7 +6,7 @@ import swooshSound from '../audio/category-intro1.mp3';
 
 let cachedCategoryAudio = null;
 
-export default function Gameboard({ selectedCells, setSelectedCells, handleQuestionSelection, goToScoreboard, theme, hasAnimated, setHasAnimated, setAllCellsPlayed, setClickedButtons, categoryAudioUnlocked }) {
+export default function Gameboard({ selectedCells, setSelectedCells, handleQuestionSelection, goToScoreboard, theme, hasAnimated, setHasAnimated, setAllCellsPlayed, setClickedButtons, categoryAudioUnlocked, animateEntry }) {
     const [data, setData] = useState([]);
     const categoryAudioRef = useRef(null);
     const hasAnimatedRef = useRef(hasAnimated);
@@ -134,7 +134,7 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
     };
 
     return (
-        <div className="background-game gameboard-page">
+        <div className={`background-game gameboard-page${animateEntry ? " animate-entry" : ""}`}>
             <h1 className="sub-title title-position">{data[0]?.label}</h1>
             <div className="board border-shine">
                 <table>
