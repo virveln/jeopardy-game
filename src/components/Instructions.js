@@ -2,7 +2,7 @@ import "../App.css";
 import '../styles/instructions.css';
 import React, { useEffect } from "react";
 import { RxOpenInNewWindow } from "react-icons/rx";
-import { FaArrowLeftLong, FaArrowRightLong } from "react-icons/fa6";
+import { FaArrowLeftLong, FaArrowRightLong, FaArrowDownLong, FaArrowUpLong } from "react-icons/fa6";
 import exBoard from '../images/exBoard.png';
 import exQ from '../images/exQ.png';
 import exA from '../images/exA.png';
@@ -78,37 +78,38 @@ export default function Instructions({ backToStart }) {
                     <section className="new-content border-shine instruction-background instruction-shortcuts">
                         <h3>Genvägar</h3>
                         <p className="shortcut-intro">
-                            På fråge- och svarssidan räknas spelarna från vänster till höger.
+                            På fråge- och svarssidan fungerar sifferraden och det numeriska tangentbordet.
+                            Spelarna räknas från vänster till höger.
                         </p>
                         <table className="control-table">
                         <tbody>
                             <tr className="table-margin">
                                 <td className="left"><kbd>F11</kbd></td>
-                                <td>Helskärm</td>
+                                <td>Växlar webbläsaren till eller från helskärmsläge</td>
                             </tr>
                             <tr className="table-margin">
                                 <td className="left"><kbd>Esc</kbd></td>
                                 <td>Tillbaka till föregående</td>
                             </tr>
                             <tr>
-                                <td className="left"><kbd>Mellanslag</kbd></td>
-                                <td>Öppnar spelinställningar eller går vidare mellan fråga, svar och spelplan</td>
-                            </tr>
-                            <tr>
-                                <td className="left"><kbd>Ctrl</kbd> + <kbd><FaArrowLeftLong /></kbd> / <kbd><FaArrowRightLong /></kbd></td>
+                                <td className="left"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd><FaArrowLeftLong /></kbd> / <kbd><FaArrowRightLong /></kbd></td>
                                 <td>Växlar mellan teman i spelinställningar</td>
                             </tr>
                             <tr>
-                                <td className="left"><kbd>Ctrl</kbd> + <kbd>Mellanslag</kbd></td>
-                                <td>Starta spel</td>
+                                <td className="left"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Mellanslag</kbd></td>
+                                <td>Öppnar spelinställningarna från startsidan och startar spelet där</td>
                             </tr>
                             <tr>
-                                <td className="left"><kbd>Tab</kbd></td>
-                                <td>Flyttar fokus mellan frågerutorna på spelplanen</td>
+                                <td className="left"><kbd>I</kbd></td>
+                                <td>Öppnar instruktionerna från startsidan</td>
                             </tr>
                             <tr>
-                                <td className="left"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td>
-                                <td>Flyttar fokus mellan frågerutorna på spelplanen</td>
+                                <td className="left"><kbd><FaArrowUpLong /></kbd> <kbd><FaArrowDownLong /></kbd> <kbd><FaArrowLeftLong /></kbd> <kbd><FaArrowRightLong /></kbd></td>
+                                <td>Flyttar fokus mellan ospelade frågerutor på spelplanen</td>
+                            </tr>
+                            <tr>
+                                <td className="left"><kbd>Mellanslag</kbd></td>
+                                <td>Väljer en markerad ruta och går vidare mellan fråga, svar och spelplan.</td>
                             </tr>
                             <tr>
                                 <td className="left shortcut-keys"><kbd>1–9</kbd></td>

@@ -7,13 +7,14 @@ import StarTrail from "./StarTrail";
 export default function StartPage({ goToGameSettings, goToInstructions, goToAttributions }) {
     // Shortcuts
     const handleKeyPress = (e) => {
-        if (e.key === " ") {
+        if (e.code === "Space" && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
             goToGameSettings();
         }
-        else if (e.key === "a" | e.key === "A") {
+        else if (!e.ctrlKey && !e.metaKey && (e.key === "a" || e.key === "A")) {
             goToAttributions();
         }
-        else if (e.key === "i" | e.key === "I") {
+        else if (!e.ctrlKey && !e.metaKey && (e.key === "i" || e.key === "I")) {
             goToInstructions();
         }
     };

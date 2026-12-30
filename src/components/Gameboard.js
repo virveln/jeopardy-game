@@ -107,15 +107,42 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
         };
     }, [goToScoreboard]);
 
-    // Able to tab column based and at end focus on button
     const numRows = data[0]?.questions.length || 0;
     const totalQuestions = data.reduce((total, category) => total + category.questions.length, 0);
     const progressPercent = totalQuestions > 0
         ? Math.min((selectedCells.length / totalQuestions) * 100, 100)
         : 0;
     const atHalfwayPoint = totalQuestions > 0 && selectedCells.length === Math.ceil(totalQuestions / 2);
-    const buttonRef = useRef(null);
     const boardRef = useRef(null);
+    const [activeCellKey, setActiveCellKey] = useState(null);
+    const availableCells = data.flatMap((category, columnIndex) =>
+        category.questions
+            .map((question, rowIndex) => ({
+                key: `${columnIndex}-${question.level}`,
+                rowIndex,
+                columnIndex,
+            }))
+            .filter((cell) => !selectedCells.includes(cell.key))
+    );
+    const activeAvailableCellKey = availableCells.some((cell) => cell.key === activeCellKey)
+        ? activeCellKey
+        : availableCells[0]?.key;
+
+    useEffect(() => {
+        const handleInitialArrowKey = (event) => {
+            if (!event.key.startsWith("Arrow") || !(event.target instanceof HTMLElement)) return;
+            if (event.target.closest(".cell, input, textarea, select, button, a, [contenteditable='true']")) return;
+
+            const firstAvailableCell = boardRef.current?.querySelector('.cell[tabindex="0"]');
+            if (!firstAvailableCell) return;
+
+            event.preventDefault();
+            firstAvailableCell.focus();
+        };
+
+        window.addEventListener("keydown", handleInitialArrowKey);
+        return () => window.removeEventListener("keydown", handleInitialArrowKey);
+    }, []);
 
     const focusAdjacentCell = (event, rowIndex, columnIndex) => {
         const rowStep = event.key === "ArrowUp" ? -1 : event.key === "ArrowDown" ? 1 : 0;
@@ -143,24 +170,6 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
             nextRow += rowStep;
             nextColumn += columnStep;
         }
-    };
-
-    // Find next tab index
-    const getNextTabbableCell = (currentTabIndex, shiftKey) => {
-        const flatTabIndices = Array.from(document.querySelectorAll('[tabindex]'))
-            .map((el) => parseInt(el.tabIndex, 10))
-            .filter((index) => index >= 0)
-            .sort((a, b) => a - b);
-        const currentIndex = flatTabIndices.indexOf(currentTabIndex);
-        if (shiftKey) {
-            // Tab backwards
-            return flatTabIndices[(currentIndex - 1 + flatTabIndices.length) % flatTabIndices.length];
-        }
-        // Tab forward
-        if (currentIndex === flatTabIndices.length - 1) {
-            return "button"; // Go to button if its on the last cell
-        }
-        return flatTabIndices[(currentIndex + 1) % flatTabIndices.length];
     };
 
     return (
@@ -192,44 +201,24 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
                                     const cellKey = `${colIndex}-${question.level}`;
                                     const isSelected = selectedCells.includes(cellKey);
 
-                                    // Dynamic tab index: Column based
-                                    const tabIndex = !isSelected
-                                        ? colIndex * numRows + rowIndex
-                                        : -1;
-
-                                    // const handleKeyPressCell = (e) => {
-                                    //     if (e.key === 'Enter' && !isSelected) {
-                                    //         e.stopPropagation();
-                                    //         handleQuestionClick(colIndex, question.level);
-                                    //     }
-                                    // };
-
                                     return (
                                         <td
                                             key={cellKey}
                                             className={`cell ${isSelected ? 'selected' : ''} ${hasAnimated ? '' : 'animate'}`}
-                                            // tabIndex={!isSelected ? 0 : -1}
-                                            tabIndex={tabIndex}
+                                            tabIndex={!isSelected && cellKey === activeAvailableCellKey ? 0 : -1}
                                             onClick={!isSelected ? () => handleQuestionClick(colIndex, question.level) : undefined}
-                                            // onKeyDown={(e) => handleKeyPressCell(e)}
-                                            // Tab column based and enter button at end
                                             onKeyDown={(e) => {
                                                 if (e.key.startsWith("Arrow")) {
                                                     focusAdjacentCell(e, rowIndex, colIndex);
-                                                } else if (e.key === 'Tab') {
+                                                } else if (e.code === "Space") {
                                                     e.preventDefault();
-                                                    const nextTabIndex = getNextTabbableCell(tabIndex, e.shiftKey);
-                                                    if (nextTabIndex === "button") {
-                                                        buttonRef.current?.focus();
-                                                    } else {
-                                                        const nextElement = document.querySelector(`[tabindex="${nextTabIndex}"]`);
-                                                        if (nextElement) nextElement.focus();
+                                                    if (!isSelected) {
+                                                        e.stopPropagation();
+                                                        handleQuestionClick(colIndex, question.level);
                                                     }
-                                                } else if (e.key === 'Enter' && !isSelected) {
-                                                    e.stopPropagation();
-                                                    handleQuestionClick(colIndex, question.level);
                                                 }
                                             }}
+                                            onFocus={() => setActiveCellKey(cellKey)}
                                             role="button"
                                             aria-disabled={isSelected}
                                             data-row-index={rowIndex}
@@ -248,7 +237,7 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
 
             </div>
             <div className="scoreboard-row">
-                <button ref={buttonRef} id='scoreboard-btn' className="btn" onClick={goToScoreboard}>Scoreboard</button>
+                <button id='scoreboard-btn' className="btn" onClick={goToScoreboard}>Scoreboard</button>
                 {totalQuestions > 0 && (
                     <div
                         className={`game-progress${atHalfwayPoint ? " is-halfway" : ""}`}
