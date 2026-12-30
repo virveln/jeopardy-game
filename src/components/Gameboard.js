@@ -115,6 +115,36 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
         : 0;
     const atHalfwayPoint = totalQuestions > 0 && selectedCells.length === Math.ceil(totalQuestions / 2);
     const buttonRef = useRef(null);
+    const boardRef = useRef(null);
+
+    const focusAdjacentCell = (event, rowIndex, columnIndex) => {
+        const rowStep = event.key === "ArrowUp" ? -1 : event.key === "ArrowDown" ? 1 : 0;
+        const columnStep = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+        if (rowStep === 0 && columnStep === 0) return;
+
+        event.preventDefault();
+        let nextRow = rowIndex + rowStep;
+        let nextColumn = columnIndex + columnStep;
+
+        while (
+            nextRow >= 0 &&
+            nextRow < numRows &&
+            nextColumn >= 0 &&
+            nextColumn < data.length
+        ) {
+            const nextCell = boardRef.current?.querySelector(
+                `[data-row-index="${nextRow}"][data-column-index="${nextColumn}"]`
+            );
+            if (nextCell && nextCell.getAttribute("aria-disabled") !== "true") {
+                nextCell.focus();
+                return;
+            }
+
+            nextRow += rowStep;
+            nextColumn += columnStep;
+        }
+    };
+
     // Find next tab index
     const getNextTabbableCell = (currentTabIndex, shiftKey) => {
         const flatTabIndices = Array.from(document.querySelectorAll('[tabindex]'))
@@ -136,7 +166,7 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
     return (
         <div className={`background-game gameboard-page${animateEntry ? " animate-entry" : ""}`}>
             <h1 className="sub-title title-position">{data[0]?.label}</h1>
-            <div className="board border-shine">
+            <div ref={boardRef} className="board border-shine">
                 <table>
                     <thead>
                         <tr>
@@ -184,7 +214,9 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
                                             // onKeyDown={(e) => handleKeyPressCell(e)}
                                             // Tab column based and enter button at end
                                             onKeyDown={(e) => {
-                                                if (e.key === 'Tab') {
+                                                if (e.key.startsWith("Arrow")) {
+                                                    focusAdjacentCell(e, rowIndex, colIndex);
+                                                } else if (e.key === 'Tab') {
                                                     e.preventDefault();
                                                     const nextTabIndex = getNextTabbableCell(tabIndex, e.shiftKey);
                                                     if (nextTabIndex === "button") {
@@ -200,6 +232,8 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
                                             }}
                                             role="button"
                                             aria-disabled={isSelected}
+                                            data-row-index={rowIndex}
+                                            data-column-index={colIndex}
                                         >
                                             <span style={{ animationDelay: `${ANIMATION_INITIAL_DELAY + colIndex * ANIMATION_CATEGORY_DELAY}s` }}>
                                                 {question.level}
