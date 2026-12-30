@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { LayoutGroup } from "framer-motion";
 import "./App.css";
 import StartPage from "./components/StartPage";
 import Gameboard from "./components/Gameboard";
@@ -119,6 +120,7 @@ function App() {
   };
 
   return (
+    <LayoutGroup id="game-pages">
     <div>
       {currentPage === "allAnswers" && (
         // <AllAnswers
@@ -201,6 +203,7 @@ function App() {
         />
       )}
     </div>
+    </LayoutGroup>
   );
 }
 

@@ -1,6 +1,7 @@
 import "../App.css";
 import '../styles/gameboard.css';
 import { useState, useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 import swooshSound from '../audio/category-intro1.mp3';
 
@@ -8,6 +9,7 @@ let cachedCategoryAudio = null;
 
 export default function Gameboard({ selectedCells, setSelectedCells, handleQuestionSelection, goToScoreboard, theme, hasAnimated, setHasAnimated, setAllCellsPlayed, setClickedButtons, categoryAudioUnlocked, animateEntry }) {
     const [data, setData] = useState([]);
+    const shouldReduceMotion = useReducedMotion();
     const categoryAudioRef = useRef(null);
     const hasAnimatedRef = useRef(hasAnimated);
     const AUDIO_INITIAL_DELAY = 400; // in milliseconds, adjust as needed
@@ -200,10 +202,13 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
 
                                     const cellKey = `${colIndex}-${question.level}`;
                                     const isSelected = selectedCells.includes(cellKey);
+                                    const questionLayoutId = `question-${category.category}-${question.level}`;
 
                                     return (
-                                        <td
+                                        <motion.td
                                             key={cellKey}
+                                            layoutId={shouldReduceMotion ? undefined : questionLayoutId}
+                                            transition={{ layout: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
                                             className={`cell ${isSelected ? 'selected' : ''} ${hasAnimated ? '' : 'animate'}`}
                                             tabIndex={!isSelected && cellKey === activeAvailableCellKey ? 0 : -1}
                                             onClick={!isSelected ? () => handleQuestionClick(colIndex, question.level) : undefined}
@@ -227,7 +232,7 @@ export default function Gameboard({ selectedCells, setSelectedCells, handleQuest
                                             <span style={{ animationDelay: `${ANIMATION_INITIAL_DELAY + colIndex * ANIMATION_CATEGORY_DELAY}s` }}>
                                                 {question.level}
                                             </span>
-                                        </td>
+                                        </motion.td>
                                     );
                                 })}
                             </tr>

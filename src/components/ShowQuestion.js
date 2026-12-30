@@ -2,9 +2,11 @@ import "../App.css";
 import '../styles/showQA.css';
 import PlayersBtnQA from "./PlayersBtnQA";
 import { useEffect } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { FaArrowRightLong } from "react-icons/fa6";
 
 export default function ShowQuestion({ question, goToAnswer, players, updatePlayerScore, clickedButtons, setClickedButtons }) {
+    const shouldReduceMotion = useReducedMotion();
 
     useEffect(() => {
         if (!question.image) return;
@@ -30,9 +32,13 @@ export default function ShowQuestion({ question, goToAnswer, players, updatePlay
     return (
         <div className="background-game qa-page">
             <h1 id="sub-title" className="title-position">{question.category} - {question.value}p</h1>
-            <div className="question-content border-shine ">
+            <motion.div
+                layoutId={shouldReduceMotion ? undefined : `question-${question.category}-${question.value}`}
+                transition={{ layout: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
+                className="question-content border-shine "
+            >
                 <h3 className="fade-in-QA" dangerouslySetInnerHTML={{ __html: question.question }} />
-            </div>
+            </motion.div>
             <div className="answer-nextbtn-container">
                 <PlayersBtnQA
                     players={players}
