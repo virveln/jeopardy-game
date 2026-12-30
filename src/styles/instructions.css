@@ -21,8 +21,8 @@
 
 .instruction-overview {
     display: grid;
-    grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr);
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
     gap: 20px;
 }
 
@@ -103,6 +103,26 @@
 .control-table .left {
     width: 128px;
     white-space: nowrap;
+}
+
+.shortcut-intro {
+    margin: 0 0 10px;
+    color: rgba(235, 244, 255, 0.82);
+    font-size: 0.9rem;
+}
+
+.control-table .shortcut-keys {
+    white-space: nowrap;
+}
+
+.shortcut-keys kbd {
+    padding-right: 5px;
+    padding-left: 5px;
+}
+
+.shortcut-keys > span {
+    padding: 0 2px;
+    color: rgba(235, 244, 255, 0.72);
 }
 
 .instruction-page kbd {

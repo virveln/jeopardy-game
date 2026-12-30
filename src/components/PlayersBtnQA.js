@@ -20,6 +20,7 @@ const getAudio = (source) => {
 
 export default function PlayersBtnAnswer({ players, questionValue, updatePlayerScore, whichPage, clickedButtons, setClickedButtons }) {
     const [animations, setAnimations] = useState([]);
+    const buttonContainerRef = useRef(null);
     const correctAudioRef = useRef(null);
     const incorrectAudioRef = useRef(null);
     const animationTimersRef = useRef(new Map());
@@ -35,6 +36,35 @@ export default function PlayersBtnAnswer({ players, questionValue, updatePlayerS
             animationTimers.clear();
         };
     }, []);
+
+    useEffect(() => {
+        const handleShortcut = (event) => {
+            if (event.ctrlKey || event.metaKey || event.altKey) return;
+            if (!(event.target instanceof HTMLElement)) return;
+            if (
+                event.target.isContentEditable ||
+                event.target.closest("input, textarea, select, [contenteditable], [role='textbox']")
+            ) return;
+
+            const match = event.code.match(/^(?:Digit|Numpad)([1-9])$/);
+            if (!match) return;
+
+            const playerIndex = Number(match[1]) - 1;
+            if (playerIndex >= players.length) return;
+
+            const action = event.shiftKey ? "not-approved" : "approved";
+            const button = buttonContainerRef.current?.querySelector(
+                `[data-shortcut-player="${playerIndex + 1}"][data-shortcut-action="${action}"]`
+            );
+            if (button instanceof HTMLButtonElement) {
+                event.preventDefault();
+                button.click();
+            }
+        };
+
+        window.addEventListener("keydown", handleShortcut);
+        return () => window.removeEventListener("keydown", handleShortcut);
+    }, [players.length]);
 
     // When player click on button to give or take points from player
     const handleButtonClick = (playerName, value, isCorrect, buttonContent, e) => {
@@ -88,13 +118,17 @@ export default function PlayersBtnAnswer({ players, questionValue, updatePlayerS
     };
 
     return (
-        <div className="player-answer">
+        <div className="player-answer" ref={buttonContainerRef}>
             {/* <div className="player-answer" style={gridStyle}> */}
             {players.map((player, index) => (
                 <div className="player" key={player.name}>
                     <div className="btn-container">
                         <button
                             id={`btn-correct-${player.name}`}
+                            type="button"
+                            aria-label="Approved"
+                            data-shortcut-player={index < 9 ? index + 1 : undefined}
+                            data-shortcut-action="approved"
                             className={`btn-answer btn-correct ${clickedButtons[player.name]?.correct ? "disabled-green" : ""
                                 }`}
                             onClick={(e) => handleButtonClick(player.name, questionValue, true, <FaCheck />, e)}
@@ -105,6 +139,10 @@ export default function PlayersBtnAnswer({ players, questionValue, updatePlayerS
                         <span className="btn-divider"></span>
                         <button
                             id={`btn-incorrect-${player.name}`}
+                            type="button"
+                            aria-label="Not approved"
+                            data-shortcut-player={index < 9 ? index + 1 : undefined}
+                            data-shortcut-action="not-approved"
                             className={`btn-answer btn-incorrect ${clickedButtons[player.name]?.incorrect ? "disabled-red" : ""
                                 }`}
                             onClick={(e) => handleButtonClick(player.name, questionValue, false, "x", e)}
